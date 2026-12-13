@@ -78,6 +78,7 @@ select{background:#14222b;color:#fff;border:none;padding:6px 10px}
 #choose .choices.load{margin-top:-5px}
 #choose .choices.load select{color:#ffcc88}
 @media(min-height:590px) and (orientation:landscape){#menu #choose{gap:clamp(8px,1.55vh,18px);padding-block:2.5vh}}
+#pause .box{gap:9px;padding:20px 26px}#pause .select{height:39px}#pause .help{line-height:1.37}
 
 body{font-size:16px}
 #choose{background:linear-gradient(135deg,#172a34f5,#0a1118 72%);gap:clamp(12px,1.96vh,24px)}
@@ -114,16 +115,19 @@ button.primary{justify-content:center}
 <div class="layer" id="mobile" hidden><div id="zone"><div id="stick"></div></div><button id="changeKit">Swap</button><button id="refreshKit">Reload</button><button id="atlas">Map</button><button id="useDoor" hidden>Open door</button><button id="tap">Pulse</button><button id="hop">Jump</button><button id="low">Slide</button><button id="aim">Scope</button><button id="view">View</button><button id="stop">Pause</button></div>
 <div class="layer" id="pause" hidden><div class="box"><div id="mapPause" class="eyebrow">Mercer District</div><h2>Paused</h2>
 <label class="select">Look speed<input id="sense" type="range" min="2" max="28" value="11"></label>
+<label class="select">Graphics<select id="quality"><option value="0">Performance</option><option value="1" selected>Adaptive</option><option value="2">High</option></select></label>
+<label class="select">Show FPS<input id="showFPS" type="checkbox"></label>
+<button id="fullscreen">Fullscreen</button>
 <label class="select">Sound<input id="audio" type="checkbox" checked></label>
 <label class="select">First person<input id="pov" type="checkbox" checked></label>
-<div class="help">WASD to move · Mouse to look · Click to pulse<br>Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap<br>Hold right click or tap Q for scope · V for camera · Tab for scores<br>M for map · E to open or close doors in Mercer</div>
+<div class="help">WASD to move · Mouse to look · Click to pulse<br>Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap<br>Hold right click or tap Q for scope · V for camera · Tab for scores · B for FPS<br>M for map · E to open or close doors in Mercer</div>
 <button id="continue" class="primary">Resume </button><button id="leave">Return to roster</button></div></div>
 <dialog id="controls"><h2 id="mapHelp">Mercer District</h2><p>Six operators per side. Tag orange opponents to score. Your shield recharges after three seconds without taking a hit. Use R to reload and 1 or 2 to switch loadout slots. After a tag you respawn in under three seconds.</p>
-<p><b>Keyboard</b><br>WASD move · Mouse or arrows look · Click or F pulse · Hold right click or tap Q to toggle the scope · Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap · V camera · E open or close door · M map · Tab scores · Esc or P pause</p>
+<p><b>Keyboard</b><br>WASD move · Mouse or arrows look · Click or F pulse · Hold right click or tap Q to toggle the scope · Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap · V camera · E open or close door · M map · Tab scores · B FPS · F11 fullscreen · Esc or P pause</p>
 <p><b>Controller</b><br>Left stick move · Right stick look · Right trigger pulse · Hold left trigger for scope · Cross jump or vault · Circle crouch or slide · L3 sprint · D-pad down prone · L1 swap · R1 reload · Triangle camera · Square / X door · D-pad up map · Options pause</p>
 <p>Move toward low cover and jump to vault it. Crouch during a sprint to slide. In Mercer District, look for green door panels on the ground floor. Open the map to see which doors are open.</p>
 <small>Walk and run motion from the CMU Graphics Lab Motion Capture Database, clips 07_01 and 09_01. BVH conversion by cgspeed. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</small>
 <button id="close">Back to roster</button></dialog>
 <div id="load" class="layer"><div class="brand">OUTBREAK <b>PROTOCOL</b></div><div class="track"><div id="progress"></div></div><div class="mono" id="msg" role="status">Loading Mercer District</div><button id="retry" hidden>Reload game</button></div>
-<script src="assets/outbreak-bac077412b.js"></script>
+<script src="assets/outbreak-3d7310b62b.js"></script>
 </body></html>
