@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b151d"><meta name="description" content="Pick an operator and play a 6v6 match against bots in Daybreak Yard."><title>Outbreak Protocol • Daybreak Yard</title>
+<style>
+:root{color-scheme:dark;--ice:#77e7ff;--sun:#ffb25f;--ink:#091119;--muted:#a9bac5;--line:#93a8b33b;--mono:ui-monospace,Menlo,monospace;--type:'Helvetica Neue Condensed Black','Arial Narrow',Impact,'Helvetica Neue',Arial,sans-serif;--panel:clamp(355px,37vw,610px)}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+body{margin:0;overflow:hidden;background:var(--ink);color:#f5f4e9;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;touch-action:none}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sun)}
+button{border:1px solid var(--line);background:#1b2731;padding:11px 16px;font:800 14px var(--type);text-transform:uppercase;letter-spacing:.05em}
+button:hover,button:focus-visible{border-color:var(--sun);outline:1px solid var(--sun);filter:brightness(1.08)}
+button.primary{display:flex;align-items:center;justify-content:space-between;background:var(--sun);color:#161917;border:none;font-size:clamp(17px,2.4vh,23px);padding:14px 20px}
+.primary span{font:600 15px var(--mono)}
+button:disabled{opacity:.51;cursor:progress}
+canvas,.layer{position:fixed;inset:0;width:100%;height:100%;display:block}
+#world{outline:none}
+#hud{pointer-events:none}
+.menu #world{left:calc(var(--panel)/2)}
+#menu{background:linear-gradient(90deg,#0b151d calc(var(--panel) - 35px),#0b151d00 calc(var(--panel) + 115px)),linear-gradient(0deg,#080e14df 0%,transparent 32%);overflow-y:auto;touch-action:pan-y}
+#choose{position:relative;min-height:100%;width:var(--panel);padding:clamp(21px,4vh,45px) 2.8vw;display:flex;justify-content:center;flex-direction:column;gap:clamp(12px,2.2vh,28px);background:linear-gradient(135deg,#13242ebd,#0b1219fa 72%);border-right:1px solid var(--line)}
+.brand{font:950 clamp(27px,3.1vw,54px)/.95 var(--type);letter-spacing:-.045em;white-space:nowrap}
+b{color:var(--sun)}.mono,.eyebrow,select,.select,.role{font:650 11px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{color:var(--sun);display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";width:23px;height:13px;transform:skew(-16deg);background:repeating-linear-gradient(90deg,var(--sun) 0 5px,transparent 5px 8px)}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.card{height:clamp(74px,min(11vh,8.65vw),145px);position:relative;overflow:hidden;padding:0;border:1px solid #74859350}
+.card img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;filter:saturate(.8) brightness(.9)}
+.card span{background:linear-gradient(transparent,#030608e6);position:absolute;inset:auto 0 0;text-align:left;font:800 clamp(10px,.95vw,16px) var(--type);letter-spacing:.045em;padding:19px 5px 5px}
+.card.active{border:2px solid var(--sun);color:var(--sun)}
+.card.active img,.card:hover img{filter:none}
+.row,.select{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.select{border-block:1px solid var(--line);height:46px}
+select{background:#14222b;color:#fff;border:none;padding:6px 10px}
+#caption{position:absolute;bottom:6.7vh;left:calc(var(--panel) + 6vw);pointer-events:none;text-shadow:0 2px 14px #0b1017}
+#operator{display:block;font:950 clamp(46px,6.4vw,122px)/1 var(--type);letter-spacing:-.03em;text-transform:uppercase}
+#role{margin-top:7px;color:#fff;font-size:14px}
+#help{color:var(--muted);line-height:1.5;font-size:13px}
+#load{display:grid;place-content:center;text-align:center;gap:19px;background:#09131c}
+.track{background:#243a47;height:3px}#progress{height:100%;width:1%;background:var(--sun)}
+#pause{display:grid;place-items:center;background:#060c14ac;backdrop-filter:blur(8px)}
+.box{width:min(95%,448px);padding:29px;border:1px solid var(--line);background:#0b151eef;display:grid;gap:16px;max-height:97%;overflow-y:auto;touch-action:pan-y}
+.box h2{font:900 44px/1 var(--type);margin:0;text-transform:uppercase}
+#help button{background:none;color:#c1cfd5;font:600 12px var(--mono);letter-spacing:0;padding:4px 0;border:none}
+.help{line-height:1.7;color:#ccd5d6;font-size:14px}
+#controls{background:#0e1a25;color:white;border:1px solid #334550;width:min(92%,460px);line-height:1.65;padding:24px}
+#controls::backdrop{background:#080e16c9}
+#controls h2{margin:0}
+#mobile{display:none;pointer-events:none}#mobile button{pointer-events:auto;position:absolute;padding:0;border-radius:50%;width:56px;height:56px;background:#08151d88;font-size:10px;touch-action:none}
+#zone{position:absolute;bottom:8vh;left:9vw;width:105px;height:105px;border:2px solid #ffffff60;border-radius:50%}
+#stick{position:absolute;left:27px;top:27px;border-radius:50%;background:#fff6;width:47px;height:47px}
+#mobile #tap{right:5vw;bottom:9vh;width:82px;height:82px;background:#f9a751aa;color:white;font-size:13px}
+#hop{right:16vw;bottom:8vh}#aim{right:5vw;bottom:calc(9vh + 92px)}#stop{top:11px;right:12px}#view{top:11px;right:76px}
+[hidden]{display:none!important}
+@media(pointer:coarse){#mobile{display:block}#menu,#choose,.box{touch-action:pan-y}}
+@media(max-width:735px) and (orientation:portrait){:root{--panel:100%}.menu #world{left:0;height:52vh}#menu{background:linear-gradient(0deg,#0b151d 57%,transparent 72%)}#choose{margin-top:38svh;min-height:62svh;padding:18px 6vw;gap:12px}#caption{left:5vw;bottom:auto;top:24svh}#operator{font-size:34px}.brand{font-size:30px}.card{height:9vh;min-height:58px}#help{display:none}.mono,.eyebrow,.role{font-size:10px}#hop{right:29vw}}
+@media(max-height:600px) and (orientation:landscape){#choose{padding:14px 2vw;gap:9px}.card{height:13.5vh}.brand{font-size:25px}.select{height:34px}.primary{min-height:39px}#help{display:none}}
+
+body{font-size:16px}
+#choose{background:linear-gradient(135deg,#172a34f5,#0a1118 72%);gap:clamp(12px,1.96vh,24px)}
+#choose .brand{font-size:clamp(24px,2.66vw,43px);letter-spacing:-.048em}
+#help{font-size:14px;line-height:1.48}
+#help button{font-size:13px}
+.card span{font-size:clamp(12px,1vw,15px)}
+.select,select,.mono,.eyebrow{font-size:13px}
+select{appearance:none;-webkit-appearance:none;padding:8px 32px 8px 11px;background:#182b36 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 7'%3E%3Cpath d='M1 1L5 5L9 1' fill='none' stroke='%23e2edeb' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center / 11px 8px}
+#load{background:radial-gradient(ellipse at 70% 20%,#24404d44,transparent 75%),#09131c}
+#msg{max-width:min(80vw,36rem);line-height:1.6}
+#retry{justify-self:center}
+#progress{transition:width .18s ease}
+button.primary{justify-content:center}
+#operator{font-size:clamp(44px,5.8vw,100px)}
+@media(max-height:690px) and (orientation:landscape){#choose{gap:10px;padding-block:12px}.card{height:13vh}.select{height:39px}button.primary{padding-block:11px}#help{font-size:13px}}
+@media(max-width:735px) and (orientation:portrait){#choose .brand{font-size:clamp(22px,7.1vw,36px)}#operator{font-size:34px}#choose{gap:11px}.card span{font-size:11px}#controls{max-height:88svh;overflow:auto;touch-action:pan-y}}
+</style></head><body class="menu">
+<canvas id="world" aria-label="Daybreak Yard" tabindex="0"></canvas><canvas id="hud" aria-hidden="true"></canvas>
+<div class="layer" id="menu" hidden>
+<div id="choose">
+<div class="eyebrow">Daybreak Yard &nbsp; / &nbsp; 6 v 6</div>
+<div class="brand">OUTBREAK <b>PROTOCOL</b></div>
+<div class="row mono"><span>Choose your operator</span><b>12</b></div>
+<div id="cards"></div>
+<label class="select">Bot difficulty<select id="level"><option value="0">Recruit</option><option value="1" selected>Regular</option><option value="2">Veteran</option></select></label>
+<button class="primary" id="deploy">Deploy </button>
+<div id="help">Tag the orange team with energy pulses. First to 75 wins.<br><button id="instructions">Controls &nbsp; / &nbsp; Keyboard + controller</button></div>
+</div>
+<div id="caption"><div class="eyebrow">Blue team</div><strong id="operator">Ward</strong><div class="role" id="role">Squad lead</div></div>
+</div>
+<div class="layer" id="mobile" hidden><div id="zone"><div id="stick"></div></div><button id="tap">Pulse</button><button id="hop">Jump</button><button id="aim">Focus</button><button id="view">View</button><button id="stop">Pause</button></div>
+<div class="layer" id="pause" hidden><div class="box"><div class="eyebrow">Daybreak Yard</div><h2>Paused</h2>
+<label class="select">Look speed<input id="sense" type="range" min="2" max="28" value="11"></label>
+<label class="select">Sound<input id="audio" type="checkbox" checked></label>
+<label class="select">First person<input id="pov" type="checkbox"></label>
+<div class="help">WASD to move · Mouse to look · Click to pulse<br>Shift to sprint · Space to jump · C to crouch<br>Right click to focus · V for camera · Tab for scores</div>
+<button id="continue" class="primary">Resume </button><button id="leave">Return to roster</button></div></div>
+<dialog id="controls"><h2>Daybreak Yard</h2><p>Six operators per side. Tag orange opponents to score. Your shield recharges after three seconds without taking a hit. Let the pulse meter cool between bursts. After a tag you return to the yard in under three seconds.</p>
+<p><b>Keyboard</b><br>WASD move · Mouse or arrows look · Click or F pulse · Right click focus · Shift sprint · Space jump · C crouch · V camera · Tab scores · Esc or P pause</p>
+<p><b>Controller</b><br>Left stick move · Right stick look · Right trigger pulse · Left trigger focus · Cross jump · Circle crouch · L3 sprint · Triangle camera · Options pause</p>
+<button id="close">Back to roster</button></dialog>
+<div id="load" class="layer"><div class="brand">OUTBREAK <b>PROTOCOL</b></div><div class="track"><div id="progress"></div></div><div class="mono" id="msg" role="status">Loading Daybreak Yard</div><button id="retry" hidden>Reload game</button></div>
+<script src="assets/outbreak-b4b3ad5269.js"></script>
+</body></html>
