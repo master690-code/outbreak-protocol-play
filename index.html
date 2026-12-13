@@ -118,6 +118,21 @@ button.primary{justify-content:center}
 #operator{font-size:clamp(44px,5.8vw,100px)}
 @media(max-height:690px) and (orientation:landscape){#choose{gap:10px;padding-block:12px}.card{height:13vh}.select{height:39px}button.primary{padding-block:11px}#help{font-size:13px}}
 @media(max-width:735px) and (orientation:portrait){#choose .brand{font-size:clamp(22px,7.1vw,36px)}#operator{font-size:34px}#choose{gap:11px}.card span{font-size:11px}#controls{max-height:88svh;overflow:auto;touch-action:pan-y}}
+#turntable{position:absolute;top:0;left:var(--panel);right:0;height:100%;cursor:grab;touch-action:none}
+#turntable:active{cursor:grabbing}
+@media(min-width:736px),(orientation:landscape){#caption.full{left:calc(var(--panel) + 3.5vw)}#caption.full #operator{font-size:clamp(28px,4.6vw,92px)}}
+#viewTools{position:absolute;right:clamp(16px,4vw,72px);top:clamp(16px,4vh,68px);display:flex;gap:4px}
+#viewTools button{font:650 11px/1.2 var(--mono);padding:10px 14px;letter-spacing:.08em;background:#08131dec;color:#f7f5ec;min-width:38px}
+#viewTools button:hover{color:var(--sun);border-color:var(--sun)}
+#viewTools svg{width:16px;height:16px;display:block;stroke:currentColor;stroke-width:1.6;fill:none}
+#inspect{min-width:110px!important}
+@media(max-width:735px) and (orientation:portrait){
+ #turntable{left:0;height:38svh}
+ #viewTools{top:30svh;right:3vw}
+ #viewTools button{font-size:10px;padding:9px 8px}
+ #inspect{min-width:82px!important}
+ .menu #world{width:100vw;height:52vh}
+}
 </style></head><body class="menu">
 <canvas id="world" aria-label="Mercer District" tabindex="0"></canvas><canvas id="hud" aria-hidden="true"></canvas>
 <div class="layer" id="menu" hidden>
@@ -133,7 +148,13 @@ button.primary{justify-content:center}
 <button class="primary" id="deploy">Deploy </button>
 <div id="help"><span id="tip">Hold right click to aim · Q toggles aim · X cycles Atlas sights</span><br><button id="instructions">Controls &nbsp; / &nbsp; Keyboard + controller</button></div>
 </div>
+<div id="turntable" title="Drag to rotate operator" aria-hidden="true"></div>
 <div id="caption"><div class="eyebrow">Blue team</div><strong id="operator">Ward</strong><div class="role" id="role">Squad lead</div></div>
+<div id="viewTools" role="group" aria-label="Operator preview">
+<button id="spinLeft" aria-label="Rotate left"><svg viewBox="0 0 16 16"><path d="M10 2 4 8l6 6"/></svg></button>
+<button id="inspect">Full body</button>
+<button id="spinRight" aria-label="Rotate right"><svg viewBox="0 0 16 16"><path d="m6 2 6 6-6 6"/></svg></button>
+</div>
 </div>
 <div class="layer" id="mobile" hidden><div id="zone"><div id="stick"></div></div><button id="changeKit">Swap</button><button id="refreshKit">Reload</button><button id="atlas">Map</button><button id="useDoor" hidden>Open door</button><button id="tap">Pulse</button><button id="hop">Jump</button><button id="low">Slide</button><button id="aim">Aim</button><button id="view">View</button><button id="stop">Pause</button></div>
 <div class="layer" id="pause" hidden><div class="box"><div id="mapPause" class="eyebrow">Mercer District</div><h2>Paused</h2>
@@ -167,6 +188,6 @@ button.primary{justify-content:center}
 <small>Walk and run motion from the CMU Graphics Lab Motion Capture Database, clips 07_01 and 09_01. BVH conversion by cgspeed. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</small>
 <button id="close">Back to roster</button></dialog>
 <div id="load" class="layer"><div class="brand">OUTBREAK <b>PROTOCOL</b></div><div class="track"><div id="progress"></div></div><div class="mono" id="msg" role="status">Loading Mercer District</div><button id="retry" hidden>Reload game</button></div>
-<script src="assets/outbreak-4f2778007dc0.js"></script>
+<script src="assets/outbreak-1a88285b18f1.js"></script>
 </body></html>
 
