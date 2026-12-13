@@ -110,7 +110,7 @@ button.primary{justify-content:center}
 <div class="row mono"><span>Choose your operator</span><b>12</b></div>
 <div id="cards"></div>
 <div class="choices rules"><label class="select">Mode<select id="rules"><option value="team">Team deathmatch</option><option value="solo">Free-for-all</option><option value="survive">Survival</option></select></label><div id="rank"></div></div>
-<div class="choices"><label class="select">Map<select id="map"><option value="city">Mercer District</option><option value="yard">Daybreak Yard</option></select></label>
+<div class="choices"><label class="select">Deployment<select id="map"><option value="city">Mercer District</option><option value="lofts">Mercer · Canal Lofts</option><option value="cold">Mercer · Cold Storage</option><option value="yard">Daybreak Yard</option></select></label>
 <label class="select">Bot difficulty<select id="level"><option value="0">Recruit</option><option value="1" selected>Regular</option><option value="2">Veteran</option></select></label></div>
 <div class="choices load"><label class="select">Primary<select id="primary"></select></label><label class="select">Backup<select id="backup"></select></label></div>
 <button class="primary" id="deploy">Deploy </button>
@@ -128,12 +128,12 @@ button.primary{justify-content:center}
 <label class="select">First person<input id="pov" type="checkbox" checked></label>
 <div class="help">WASD to move · Mouse to look · Click to pulse<br>Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap<br>Hold right click or tap Q for scope · V for camera · Tab for scores · B for FPS<br>M for map · E to open or close doors in Mercer</div>
 <button id="continue" class="primary">Resume </button><button id="restart">Restart match</button><button id="leave">Return to roster</button></div></div>
-<dialog id="controls"><h2 id="mapHelp">Mercer District</h2><p>Team deathmatch is 6v6 to 75. In Free-for-all, reach 25 tags before any of 11 rivals. In Survival, clear five waves with three lives. Three consecutive tags grant armor, supplies and a nine-second map scan. Your shield recharges after three seconds without taking a hit. Use R to reload and 1 or 2 to switch loadout slots. After a tag you respawn in under three seconds.</p>
+<dialog id="controls"><h2 id="mapHelp">Mercer District</h2><p>Mercer District has three starting points. Canal Lofts and Cold Storage start by stairs to the rooftops. Team deathmatch is 6v6 to 75. In Free-for-all, reach 25 tags before any of 11 rivals. In Survival, clear five waves with three lives. Three consecutive tags grant armor, supplies and a nine-second map scan. Your shield recharges after three seconds without taking a hit. Use R to reload and 1 or 2 to switch loadout slots. After a tag you respawn in under three seconds.</p>
 <p><b>Keyboard</b><br>WASD move · Mouse or arrows look · Click or F pulse · Hold right click or tap Q to toggle the scope · Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap · V camera · E open or close door · M map · Tab scores · B FPS · F11 fullscreen · K screenshot · Esc or P pause</p>
 <p><b>Controller</b><br>Left stick move · Right stick look · Right trigger pulse · Hold left trigger for scope · Cross jump or vault · Circle crouch or slide · L3 sprint · D-pad down prone · L1 swap · R1 reload · Triangle camera · Square / X door · D-pad up map · Options pause</p>
 <p>Move toward low cover and jump to vault it. Crouch during a sprint to slide. In Mercer District, look for green door panels on the ground floor. Open the map to see which doors are open.</p>
 <small>Walk and run motion from the CMU Graphics Lab Motion Capture Database, clips 07_01 and 09_01. BVH conversion by cgspeed. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</small>
 <button id="close">Back to roster</button></dialog>
 <div id="load" class="layer"><div class="brand">OUTBREAK <b>PROTOCOL</b></div><div class="track"><div id="progress"></div></div><div class="mono" id="msg" role="status">Loading Mercer District</div><button id="retry" hidden>Reload game</button></div>
-<script src="assets/outbreak-0cef5ec5e8.js"></script>
+<script src="assets/outbreak-866c3ca944.js"></script>
 </body></html>
