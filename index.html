@@ -131,18 +131,19 @@ button.primary{justify-content:center}
 <label class="select">Bot difficulty<select id="level"><option value="0">Recruit</option><option value="1" selected>Regular</option><option value="2">Veteran</option></select></label></div>
 <div class="choices load"><label class="select">Primary<select id="primary"></select></label><label class="select">Backup<select id="backup"></select></label></div>
 <button class="primary" id="deploy">Deploy </button>
-<div id="help"><span id="tip">Q toggles scope · E opens doors · M shows map</span><br><button id="instructions">Controls &nbsp; / &nbsp; Keyboard + controller</button></div>
+<div id="help"><span id="tip">Hold right click to aim · Q toggles aim · X cycles Atlas sights</span><br><button id="instructions">Controls &nbsp; / &nbsp; Keyboard + controller</button></div>
 </div>
 <div id="caption"><div class="eyebrow">Blue team</div><strong id="operator">Ward</strong><div class="role" id="role">Squad lead</div></div>
 </div>
-<div class="layer" id="mobile" hidden><div id="zone"><div id="stick"></div></div><button id="changeKit">Swap</button><button id="refreshKit">Reload</button><button id="atlas">Map</button><button id="useDoor" hidden>Open door</button><button id="tap">Pulse</button><button id="hop">Jump</button><button id="low">Slide</button><button id="aim">Scope</button><button id="view">View</button><button id="stop">Pause</button></div>
+<div class="layer" id="mobile" hidden><div id="zone"><div id="stick"></div></div><button id="changeKit">Swap</button><button id="refreshKit">Reload</button><button id="atlas">Map</button><button id="useDoor" hidden>Open door</button><button id="tap">Pulse</button><button id="hop">Jump</button><button id="low">Slide</button><button id="aim">Aim</button><button id="view">View</button><button id="stop">Pause</button></div>
 <div class="layer" id="pause" hidden><div class="box"><div id="mapPause" class="eyebrow">Mercer District</div><h2>Paused</h2>
 <div id="frameReport" role="status"></div>
 <div class="settings">
 <section>
 <h3>Control</h3>
 <label class="select">Look speed<input id="sense" type="range" min="2" max="28" value="11"><span id="senseOut">11</span></label>
-<label class="select">Scope speed<input id="focusSpeed" type="range" min="25" max="175" step="5" value="100"><span id="focusSpeedOut">100%</span></label>
+<label class="select">ADS speed<input id="focusSpeed" type="range" min="25" max="175" step="5" value="100"><span id="focusSpeedOut">100%</span></label>
+<label class="select">Atlas sight<select id="atlasOptic"><option value="0">Red dot</option><option value="1">Iron sights</option><option value="2">3× scope</option></select></label>
 <label class="select">Vertical FOV<input id="field" type="range" min="52" max="82" value="62"><span id="fieldOut">62°</span></label>
 <label class="select">Volume<input id="volume" type="range" min="0" max="100" step="5" value="100"><span id="volumeOut">100%</span></label>
 <label class="select">Sound<input id="audio" type="checkbox" checked></label>
@@ -157,15 +158,15 @@ button.primary{justify-content:center}
 <div class="row"><button id="fullscreen">Fullscreen</button><button id="photo">Screenshot</button></div>
 <button id="defaults">Restore defaults</button>
 </section></div>
-<div class="help">WASD to move · Mouse to look · Click to pulse<br>Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap<br>Hold right click or tap Q for scope · V for camera · Tab for scores · B for FPS<br>M for map · E to open or close doors in Mercer</div>
+<div class="help">WASD to move · Mouse to look · Click to pulse<br>Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap<br>Hold right click to aim · Q toggles aim · X cycles Atlas sights · V for camera · Tab for scores · B for FPS<br>M for map · E to open or close doors in Mercer</div>
 <button id="continue" class="primary">Resume </button><div class="row"><button id="restart">Restart match</button><button id="leave">Return to roster</button></div></div></div>
 <dialog id="controls"><h2 id="mapHelp">Mercer District</h2><p>Mercer District has three starting points. Canal Lofts and Cold Storage start by stairs to the rooftops. Team deathmatch is 6v6 to 75. In Free-for-all, reach 25 tags before any of 11 rivals. In Survival, clear five waves with three lives. Three consecutive tags grant armor, supplies and a nine-second map scan. Your shield recharges after three seconds without taking a hit. Use R to reload and 1 or 2 to switch loadout slots. After a tag you respawn in under three seconds.</p>
-<p><b>Keyboard</b><br>WASD move · Mouse or arrows look · Click or F pulse · Hold right click or tap Q to toggle the scope · Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap · V camera · E open or close door · M map · Tab scores · B FPS · F11 fullscreen · K screenshot · Esc or P pause</p>
-<p><b>Controller</b><br>Left stick move · Right stick look · Right trigger pulse · Hold left trigger for scope · Cross jump or vault · Circle crouch or slide · L3 sprint · D-pad down prone · L1 swap · R1 reload · Triangle camera · Square / X door · D-pad up map · Options pause</p>
+<p><b>Keyboard</b><br>WASD move · Mouse or arrows look · Click or F pulse · Hold right click to aim down sights · Q toggles aim · X cycles Atlas sights · Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap · V camera · E open or close door · M map · Tab scores · B FPS · F11 fullscreen · K screenshot · Esc or P pause</p>
+<p><b>Controller</b><br>Left stick move · Right stick look · Right trigger pulse · Hold left trigger to aim · D-pad right cycles Atlas sights · Cross jump or vault · Circle crouch or slide · L3 sprint · D-pad down prone · L1 swap · R1 reload · Triangle camera · Square / X door · D-pad up map · Options pause</p>
 <p>Move toward low cover and jump to vault it. Crouch during a sprint to slide. In Mercer District, look for green door panels on the ground floor. Open the map to see which doors are open.</p>
 <small>Walk and run motion from the CMU Graphics Lab Motion Capture Database, clips 07_01 and 09_01. BVH conversion by cgspeed. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</small>
 <button id="close">Back to roster</button></dialog>
 <div id="load" class="layer"><div class="brand">OUTBREAK <b>PROTOCOL</b></div><div class="track"><div id="progress"></div></div><div class="mono" id="msg" role="status">Loading Mercer District</div><button id="retry" hidden>Reload game</button></div>
-<script src="assets/outbreak-53a215e2e21f.js"></script>
+<script src="assets/outbreak-ebc14864408d.js"></script>
 </body></html>
 
