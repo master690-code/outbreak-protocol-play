@@ -85,6 +85,23 @@ select{background:#14222b;color:#fff;border:none;padding:6px 10px}
 #menu .choices.load{margin:0}
 @media(min-height:600px) and (orientation:landscape){#menu .card{height:clamp(52px,min(10.45vh,8.65vw),141px)}}
 
+#pause .box{width:min(96%,790px);max-height:96dvh;overscroll-behavior:contain;grid-template-columns:minmax(0,1fr)}
+#pause h2{font-size:clamp(28px,4.5vh,40px)}
+#pause h3{font:700 12px var(--mono);color:var(--ice);margin:8px 0;text-transform:uppercase;letter-spacing:.13em}
+#frameReport{font:600 12px/1.6 var(--mono);color:var(--ice);min-height:32px;background:#060f17;padding:7px 11px;border-left:2px solid var(--ice)}
+#pause .settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+#pause .select{font-size:12px;letter-spacing:.04em;border-top:none;gap:6px;height:41px}
+#pause input[type=range]{min-width:0;width:35%;flex:1;margin-left:10px;touch-action:pan-y}
+#pause .select span{text-align:right;color:#fff;width:44px}
+#pause input[type=checkbox]{width:18px;height:18px}
+#pause select{min-width:0;max-width:60%;font-size:12px;letter-spacing:.03em;width:162px}
+#pause .row button{flex:1;min-width:0;padding-inline:5px;font-size:13px}
+#pause section .row{margin-top:8px}
+#pause #defaults{color:var(--muted);background:none;width:100%;font-size:12px;margin-top:6px}
+#pause .help{color:#b9c8d1;font-size:13px}
+@media(max-width:675px){#pause .settings{grid-template-columns:minmax(0,1fr)}#pause .box{padding:16px}#pause .help{display:none}#pause .row button{font-size:11px}#pause #continue{position:sticky;bottom:0}}
+@media(max-height:620px){#pause .help{display:none}#pause .box{padding-block:10px}#pause .select{height:36px}}
+
 body{font-size:16px}
 #choose{background:linear-gradient(135deg,#172a34f5,#0a1118 72%);gap:clamp(12px,1.96vh,24px)}
 #choose .brand{font-size:clamp(24px,2.66vw,43px);letter-spacing:-.048em}
@@ -120,14 +137,28 @@ button.primary{justify-content:center}
 </div>
 <div class="layer" id="mobile" hidden><div id="zone"><div id="stick"></div></div><button id="changeKit">Swap</button><button id="refreshKit">Reload</button><button id="atlas">Map</button><button id="useDoor" hidden>Open door</button><button id="tap">Pulse</button><button id="hop">Jump</button><button id="low">Slide</button><button id="aim">Scope</button><button id="view">View</button><button id="stop">Pause</button></div>
 <div class="layer" id="pause" hidden><div class="box"><div id="mapPause" class="eyebrow">Mercer District</div><h2>Paused</h2>
-<label class="select">Look speed<input id="sense" type="range" min="2" max="28" value="11"></label>
-<label class="select">Graphics<select id="quality"><option value="0">Performance</option><option value="1" selected>Adaptive</option><option value="2">High</option></select></label>
-<label class="select">Show FPS<input id="showFPS" type="checkbox"></label>
-<div class="row"><button id="fullscreen">Fullscreen</button><button id="photo">Screenshot</button></div>
+<div id="frameReport" role="status"></div>
+<div class="settings">
+<section>
+<h3>Control</h3>
+<label class="select">Look speed<input id="sense" type="range" min="2" max="28" value="11"><span id="senseOut">11</span></label>
+<label class="select">Scope speed<input id="focusSpeed" type="range" min="25" max="175" step="5" value="100"><span id="focusSpeedOut">100%</span></label>
+<label class="select">Vertical FOV<input id="field" type="range" min="52" max="82" value="62"><span id="fieldOut">62°</span></label>
+<label class="select">Volume<input id="volume" type="range" min="0" max="100" step="5" value="100"><span id="volumeOut">100%</span></label>
 <label class="select">Sound<input id="audio" type="checkbox" checked></label>
 <label class="select">First person<input id="pov" type="checkbox" checked></label>
+</section>
+<section>
+<h3>Display</h3>
+<label class="select">Graphics<select id="quality"><option value="0">Performance</option><option value="1" selected>Adaptive</option><option value="2">High</option></select></label>
+<label class="select">Render scale<select id="renderScale"><option value="0">Preset</option><option value="60">60%</option><option value="75">75%</option><option value="85">85%</option><option value="100">100%</option></select></label>
+<label class="select">Shadows<select id="shadows"><option value="0">Preset</option><option value="768">Low</option><option value="1536">Medium</option><option value="2048">High</option></select></label>
+<label class="select">Show FPS<input id="showFPS" type="checkbox"></label>
+<div class="row"><button id="fullscreen">Fullscreen</button><button id="photo">Screenshot</button></div>
+<button id="defaults">Restore defaults</button>
+</section></div>
 <div class="help">WASD to move · Mouse to look · Click to pulse<br>Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap<br>Hold right click or tap Q for scope · V for camera · Tab for scores · B for FPS<br>M for map · E to open or close doors in Mercer</div>
-<button id="continue" class="primary">Resume </button><button id="restart">Restart match</button><button id="leave">Return to roster</button></div></div>
+<button id="continue" class="primary">Resume </button><div class="row"><button id="restart">Restart match</button><button id="leave">Return to roster</button></div></div></div>
 <dialog id="controls"><h2 id="mapHelp">Mercer District</h2><p>Mercer District has three starting points. Canal Lofts and Cold Storage start by stairs to the rooftops. Team deathmatch is 6v6 to 75. In Free-for-all, reach 25 tags before any of 11 rivals. In Survival, clear five waves with three lives. Three consecutive tags grant armor, supplies and a nine-second map scan. Your shield recharges after three seconds without taking a hit. Use R to reload and 1 or 2 to switch loadout slots. After a tag you respawn in under three seconds.</p>
 <p><b>Keyboard</b><br>WASD move · Mouse or arrows look · Click or F pulse · Hold right click or tap Q to toggle the scope · Shift sprint · Double-tap Shift to boost · Z prone<br>Space jump, vault or mantle · C crouch or slide · R reload · 1 / 2 swap · V camera · E open or close door · M map · Tab scores · B FPS · F11 fullscreen · K screenshot · Esc or P pause</p>
 <p><b>Controller</b><br>Left stick move · Right stick look · Right trigger pulse · Hold left trigger for scope · Cross jump or vault · Circle crouch or slide · L3 sprint · D-pad down prone · L1 swap · R1 reload · Triangle camera · Square / X door · D-pad up map · Options pause</p>
@@ -135,5 +166,5 @@ button.primary{justify-content:center}
 <small>Walk and run motion from the CMU Graphics Lab Motion Capture Database, clips 07_01 and 09_01. BVH conversion by cgspeed. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</small>
 <button id="close">Back to roster</button></dialog>
 <div id="load" class="layer"><div class="brand">OUTBREAK <b>PROTOCOL</b></div><div class="track"><div id="progress"></div></div><div class="mono" id="msg" role="status">Loading Mercer District</div><button id="retry" hidden>Reload game</button></div>
-<script src="assets/outbreak-866c3ca944.js"></script>
+<script src="assets/outbreak-a8fd519b20.js"></script>
 </body></html>
