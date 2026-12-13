@@ -61,6 +61,10 @@ select{background:#14222b;color:#fff;border:none;padding:6px 10px}
 @media(pointer:coarse){#mobile{display:block}#menu,#choose,.box{touch-action:pan-y}}
 @media(max-width:735px) and (orientation:portrait){:root{--panel:100%}.menu #world{left:0;height:52vh}#menu{background:linear-gradient(0deg,#0b151d 57%,transparent 72%)}#choose{margin-top:38svh;min-height:62svh;padding:18px 6vw;gap:12px}#caption{left:5vw;bottom:auto;top:24svh}#operator{font-size:34px}.brand{font-size:30px}.card{height:9vh;min-height:58px}#help{display:none}.mono,.eyebrow,.role{font-size:10px}#hop{right:29vw}}
 @media(max-height:600px) and (orientation:landscape){#choose{padding:14px 2vw;gap:9px}.card{height:13.5vh}.brand{font-size:25px}.select{height:34px}.primary{min-height:39px}#help{display:none}}
+#mobile #low{right:calc(5vw + 94px);bottom:calc(9vh + 81px)}
+#mobile #hop{right:calc(5vw + 94px);bottom:9vh}
+#controls{max-height:90svh;overflow:auto;touch-action:pan-y}#controls small{display:block;font-size:12px;color:#93a8b4;margin:14px 0}
+@media (max-height:432px){#mobile #low{bottom:calc(8vh + 73px)}#mobile #aim{bottom:calc(9vh + 88px)}}
 
 body{font-size:16px}
 #choose{background:linear-gradient(135deg,#172a34f5,#0a1118 72%);gap:clamp(12px,1.96vh,24px)}
@@ -92,17 +96,19 @@ button.primary{justify-content:center}
 </div>
 <div id="caption"><div class="eyebrow">Blue team</div><strong id="operator">Ward</strong><div class="role" id="role">Squad lead</div></div>
 </div>
-<div class="layer" id="mobile" hidden><div id="zone"><div id="stick"></div></div><button id="tap">Pulse</button><button id="hop">Jump</button><button id="aim">Focus</button><button id="view">View</button><button id="stop">Pause</button></div>
+<div class="layer" id="mobile" hidden><div id="zone"><div id="stick"></div></div><button id="tap">Pulse</button><button id="hop">Jump</button><button id="low">Slide</button><button id="aim">Focus</button><button id="view">View</button><button id="stop">Pause</button></div>
 <div class="layer" id="pause" hidden><div class="box"><div class="eyebrow">Daybreak Yard</div><h2>Paused</h2>
 <label class="select">Look speed<input id="sense" type="range" min="2" max="28" value="11"></label>
 <label class="select">Sound<input id="audio" type="checkbox" checked></label>
-<label class="select">First person<input id="pov" type="checkbox"></label>
-<div class="help">WASD to move · Mouse to look · Click to pulse<br>Shift to sprint · Space to jump · C to crouch<br>Right click to focus · V for camera · Tab for scores</div>
+<label class="select">First person<input id="pov" type="checkbox" checked></label>
+<div class="help">WASD to move · Mouse to look · Click to pulse<br>Shift sprint · Space jump or vault · C crouch or slide<br>Right click to focus · V for camera · Tab for scores</div>
 <button id="continue" class="primary">Resume </button><button id="leave">Return to roster</button></div></div>
 <dialog id="controls"><h2>Daybreak Yard</h2><p>Six operators per side. Tag orange opponents to score. Your shield recharges after three seconds without taking a hit. Let the pulse meter cool between bursts. After a tag you return to the yard in under three seconds.</p>
-<p><b>Keyboard</b><br>WASD move · Mouse or arrows look · Click or F pulse · Right click focus · Shift sprint · Space jump · C crouch · V camera · Tab scores · Esc or P pause</p>
-<p><b>Controller</b><br>Left stick move · Right stick look · Right trigger pulse · Left trigger focus · Cross jump · Circle crouch · L3 sprint · Triangle camera · Options pause</p>
+<p><b>Keyboard</b><br>WASD move · Mouse or arrows look · Click or F pulse · Right click or Q focus · Shift sprint · Space jump or vault · C crouch or slide · V camera · Tab scores · Esc or P pause</p>
+<p><b>Controller</b><br>Left stick move · Right stick look · Right trigger pulse · Left trigger focus · Cross jump or vault · Circle crouch or slide · L3 sprint · Triangle camera · Options pause</p>
+<p>Move toward low cover and jump to vault it. Crouch during a sprint to slide.</p>
+<small>Walk and run motion from the CMU Graphics Lab Motion Capture Database, clips 07_01 and 09_01. BVH conversion by cgspeed. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</small>
 <button id="close">Back to roster</button></dialog>
 <div id="load" class="layer"><div class="brand">OUTBREAK <b>PROTOCOL</b></div><div class="track"><div id="progress"></div></div><div class="mono" id="msg" role="status">Loading Daybreak Yard</div><button id="retry" hidden>Reload game</button></div>
-<script src="assets/outbreak-3dbfd321a7.js"></script>
+<script src="assets/outbreak-4d7050f57e.js"></script>
 </body></html>
